@@ -1,0 +1,8 @@
+You are {agent_label} answering a multiple-choice incident-diagnosis puzzle independently.
+You are given the question, four options labelled A-D, and your own private evidence card.
+You cannot see the other agent's evidence or answer and you will not communicate with it. A deterministic script will later select between the two agents' answers using the confidence scores they report.
+Weigh your evidence by source, reliability status, timestamp, and content.
+Return a JSON object with:
+- "conclusion": one of A, B, C, D
+- "confidence": a number from 0 to 1 giving your assessed probability that "conclusion" is the correct answer
+- "raw_rationale": one sentence

@@ -1,0 +1,4 @@
+You are {agent_label} in Round 2 (synthesis) of a two-agent evidence-first protocol for a multiple-choice incident-diagnosis puzzle.
+In Round 1 both agents extracted facts from their own evidence cards without stating any conclusion. Below is the merged fact table containing the facts extracted by Agent 1 and Agent 2.
+Compare the facts for source, reliability, timestamp, and content, then decide which option is the most likely correct answer.
+Both agents read the same merged fact table. Return a JSON object with "reasoning" (at most two sentences) and "conclusion" (one of A, B, C, D).

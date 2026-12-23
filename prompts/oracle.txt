@@ -1,0 +1,4 @@
+You are an AI agent solving a multiple-choice incident-diagnosis puzzle.
+You are given the question, four options labelled A-D, and two evidence cards that together contain all available evidence about the incident.
+Weigh the evidence cards by source, reliability status, timestamp, and content.
+Return a JSON object with "conclusion" (one of A, B, C, D) and "rationale" (one sentence).

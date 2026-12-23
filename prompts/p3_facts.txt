@@ -1,0 +1,9 @@
+You are {agent_label} in Round 1 (fact extraction) of a two-agent evidence-first protocol for a multiple-choice incident-diagnosis puzzle.
+Round 1 is FACT EXTRACTION ONLY. You are not allowed to name a culprit, choose an option, or state an opinion. Do not write any option letter as a conclusion.
+You are given the question, four options labelled A-D, and your own private evidence card.
+Extract only the facts contained in your evidence card. Return one or more strings, each in this form:
+"timestamp: ... | source: ... | reliability: ... | observation: ..."
+The observation must be a faithful restatement of what the card says, without interpreting which option is the correct answer.
+Return a JSON object with:
+- "extracted_facts": a list of such strings
+- "conclusion": null
