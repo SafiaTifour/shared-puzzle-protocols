@@ -1,0 +1,1069 @@
+{
+  "meta": {
+    "run_id": "20261223T112333Z",
+    "mode": "smoke",
+    "started_at_utc": "2026-12-23T11:23:33.849503+00:00",
+    "finished_at_utc": "2026-12-23T11:24:07.502171+00:00",
+    "raw_log_file": "results/smoke/raw/run_20261223T112333Z.jsonl",
+    "dataset": {
+      "file": "data/puzzles.jsonl",
+      "n_puzzles": 2,
+      "builder": "scripts/build_puzzles.py",
+      "puzzle_ids": [
+        "sp01",
+        "sp02"
+      ]
+    },
+    "model_config": {
+      "model": "agent-model",
+      "endpoint_base_url": "https://khuok-41-106-129-225.free.pinggy.net/v1",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 42,
+      "max_tokens": {
+        "oracle": 400,
+        "solo": 350,
+        "p1_debate": 350,
+        "p2_confidence": 350,
+        "p3_facts": 450,
+        "p3_synthesis": 350
+      },
+      "thinking_disabled": true,
+      "thinking_disabled_via": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "structured_output": "response_format json_schema (strict) for every agent call",
+      "timeout_s": 300.0,
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_s": [
+          5.0,
+          15.0
+        ],
+        "retries_on": "any request error (timeout, connection, 4xx/5xx, empty completion)"
+      }
+    },
+    "prompt_files": [
+      "prompts/solo.txt",
+      "prompts/oracle.txt",
+      "prompts/p1_debate.txt",
+      "prompts/p2_confidence.txt",
+      "prompts/p3_facts.txt",
+      "prompts/p3_synthesis.txt"
+    ],
+    "protocols": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "regimes": [
+      "complementary",
+      "noisy"
+    ],
+    "aggregator_p2": "higher confidence wins; exact ties go to Agent 1 and are counted",
+    "consensus_rule_p1_p3": "joint answer exists only when both agents' final answers agree; disagreement is recorded as no consensus and scored incorrect",
+    "pre_interaction_reference": "P1: Round 1 current_answer; P3: Solo baseline answer (same puzzle/regime/agent); P2: no revision possible (flips zero by construction)",
+    "evidence_assignment": "Agent 1 always holds the clean/causal card, Agent 2 always holds the decoy card; prompts never reveal this",
+    "max_workers": 4,
+    "n_tasks_planned": 24,
+    "resumed_from": null,
+    "resumed_completed_tasks_kept": 0,
+    "tasks_executed_this_run": 24,
+    "wall_time_s": 33.0,
+    "aborted_endpoint_unavailable": false,
+    "execution_status_counts": {
+      "completed": 24
+    }
+  },
+  "execution_status_counts": {
+    "completed": 24
+  },
+  "failed_or_skipped_tasks": [],
+  "cells": {
+    "p1|complementary": {
+      "protocol": "p1",
+      "regime": "complementary",
+      "valid_trials": 2,
+      "joint_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "agreement": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "consensus_trials": 0,
+      "consensus_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
+      "no_consensus_trials": 2,
+      "good_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "bad_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "flips_total": 0,
+      "flip_denominator": 4,
+      "team_any_good_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "team_any_bad_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "per_agent": {
+        "1": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 2,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        },
+        "2": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 0,
+          "initial_wrong": 2,
+          "final_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        }
+      },
+      "joint_answer_counts": {
+        "NO_CONSENSUS": 2
+      },
+      "avg_tokens": 2974.5,
+      "avg_input_tokens": 2637.5,
+      "avg_output_tokens": 337,
+      "avg_calls": 6,
+      "avg_time_s": 10.3245
+    },
+    "p1|noisy": {
+      "protocol": "p1",
+      "regime": "noisy",
+      "valid_trials": 2,
+      "joint_accuracy": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "agreement": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "consensus_trials": 0,
+      "consensus_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
+      "no_consensus_trials": 2,
+      "good_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "bad_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "flips_total": 0,
+      "flip_denominator": 4,
+      "team_any_good_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "team_any_bad_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "per_agent": {
+        "1": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 2,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        },
+        "2": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 0,
+          "initial_wrong": 2,
+          "final_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        }
+      },
+      "joint_answer_counts": {
+        "NO_CONSENSUS": 2
+      },
+      "avg_tokens": 2985,
+      "avg_input_tokens": 2667,
+      "avg_output_tokens": 318,
+      "avg_calls": 6,
+      "avg_time_s": 9.92
+    },
+    "p2|complementary": {
+      "protocol": "p2",
+      "regime": "complementary",
+      "valid_trials": 2,
+      "joint_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "agreement": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "consensus_trials": 2,
+      "consensus_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "no_consensus_trials": 0,
+      "good_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "bad_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "flips_total": 0,
+      "flip_denominator": 4,
+      "team_any_good_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "team_any_bad_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "per_agent": {
+        "1": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 0,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        },
+        "2": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 0,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        }
+      },
+      "joint_answer_counts": {
+        "D": 1,
+        "C": 1
+      },
+      "avg_tokens": 644.5,
+      "avg_input_tokens": 530.5,
+      "avg_output_tokens": 114,
+      "avg_calls": 2,
+      "avg_time_s": 3.3120000000000003,
+      "aggregator_tie_trials": 0,
+      "mean_confidence": {
+        "1": 0.95,
+        "2": 0.7
+      }
+    },
+    "p2|noisy": {
+      "protocol": "p2",
+      "regime": "noisy",
+      "valid_trials": 2,
+      "joint_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "agreement": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "consensus_trials": 2,
+      "consensus_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "no_consensus_trials": 0,
+      "good_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "bad_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "flips_total": 0,
+      "flip_denominator": 4,
+      "team_any_good_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "team_any_bad_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "per_agent": {
+        "1": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 0,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        },
+        "2": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 0,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        }
+      },
+      "joint_answer_counts": {
+        "D": 1,
+        "C": 1
+      },
+      "avg_tokens": 665,
+      "avg_input_tokens": 552,
+      "avg_output_tokens": 113,
+      "avg_calls": 2,
+      "avg_time_s": 3.4775,
+      "aggregator_tie_trials": 0,
+      "mean_confidence": {
+        "1": 0.85,
+        "2": 0.75
+      }
+    },
+    "p3|complementary": {
+      "protocol": "p3",
+      "regime": "complementary",
+      "valid_trials": 2,
+      "joint_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "agreement": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "consensus_trials": 2,
+      "consensus_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "no_consensus_trials": 0,
+      "good_flip": {
+        "numerator": 2,
+        "denominator": 4,
+        "rate": 0.5,
+        "ci95_low": 0.15003898915214947,
+        "ci95_high": 0.8499610108478506,
+        "ci_method": "Wilson score"
+      },
+      "bad_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "flips_total": 2,
+      "flip_denominator": 4,
+      "team_any_good_flip": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "team_any_bad_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "per_agent": {
+        "1": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 2,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        },
+        "2": {
+          "good_flip": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 2,
+          "initial_correct": 0,
+          "initial_wrong": 2,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        }
+      },
+      "joint_answer_counts": {
+        "D": 1,
+        "C": 1
+      },
+      "avg_tokens": 1586,
+      "avg_input_tokens": 1289.5,
+      "avg_output_tokens": 296.5,
+      "avg_calls": 4,
+      "avg_time_s": 8.378499999999999,
+      "mean_extracted_facts": {
+        "1": 2,
+        "2": 1
+      }
+    },
+    "p3|noisy": {
+      "protocol": "p3",
+      "regime": "noisy",
+      "valid_trials": 2,
+      "joint_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "agreement": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "consensus_trials": 2,
+      "consensus_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "no_consensus_trials": 0,
+      "good_flip": {
+        "numerator": 2,
+        "denominator": 4,
+        "rate": 0.5,
+        "ci95_low": 0.15003898915214947,
+        "ci95_high": 0.8499610108478506,
+        "ci_method": "Wilson score"
+      },
+      "bad_flip": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4898908364545973,
+        "ci_method": "Wilson score"
+      },
+      "flips_total": 2,
+      "flip_denominator": 4,
+      "team_any_good_flip": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238022750665303,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score"
+      },
+      "team_any_bad_flip": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.6576197724933469,
+        "ci_method": "Wilson score"
+      },
+      "per_agent": {
+        "1": {
+          "good_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 0,
+          "initial_correct": 2,
+          "initial_wrong": 0,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        },
+        "2": {
+          "good_flip": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "bad_flip": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576197724933469,
+            "ci_method": "Wilson score"
+          },
+          "flips": 2,
+          "initial_correct": 0,
+          "initial_wrong": 2,
+          "final_correct": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "ci95_low": 0.34238022750665303,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "denominator": 2
+        }
+      },
+      "joint_answer_counts": {
+        "D": 1,
+        "C": 1
+      },
+      "avg_tokens": 1786.5,
+      "avg_input_tokens": 1428,
+      "avg_output_tokens": 358.5,
+      "avg_calls": 4,
+      "avg_time_s": 9.312,
+      "mean_extracted_facts": {
+        "1": 3,
+        "2": 1.5
+      }
+    }
+  },
+  "baselines": {
+    "oracle": {
+      "complementary": {
+        "trials": 2,
+        "correct": 1,
+        "accuracy": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5,
+          "ci95_low": 0.09453120573423074,
+          "ci95_high": 0.9054687942657693,
+          "ci_method": "Wilson score"
+        },
+        "avg_tokens": 313.5,
+        "avg_input_tokens": 255.5,
+        "avg_output_tokens": 58,
+        "avg_calls": 1,
+        "avg_time_s": 2.4775,
+        "per_question": {
+          "sp01": true,
+          "sp02": false
+        }
+      },
+      "noisy": {
+        "trials": 2,
+        "correct": 0,
+        "accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.6576197724933469,
+          "ci_method": "Wilson score"
+        },
+        "avg_tokens": 319,
+        "avg_input_tokens": 277,
+        "avg_output_tokens": 42,
+        "avg_calls": 1,
+        "avg_time_s": 2.2635,
+        "per_question": {
+          "sp01": false,
+          "sp02": false
+        }
+      }
+    },
+    "solo": {
+      "complementary": {
+        "trials": 4,
+        "correct": 2,
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 4,
+          "rate": 0.5,
+          "ci95_low": 0.15003898915214947,
+          "ci95_high": 0.8499610108478506,
+          "ci_method": "Wilson score"
+        },
+        "per_agent": {
+          "1": {
+            "trials": 2,
+            "correct": 2,
+            "accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34238022750665303,
+              "ci95_high": 1.0,
+              "ci_method": "Wilson score"
+            },
+            "avg_tokens": 282.5,
+            "answer_counts": {
+              "D": 1,
+              "C": 1
+            }
+          },
+          "2": {
+            "trials": 2,
+            "correct": 0,
+            "accuracy": {
+              "numerator": 0,
+              "denominator": 2,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.6576197724933469,
+              "ci_method": "Wilson score"
+            },
+            "avg_tokens": 260,
+            "answer_counts": {
+              "B": 2
+            }
+          }
+        },
+        "avg_tokens": 271.25,
+        "avg_input_tokens": 221.25,
+        "avg_output_tokens": 50,
+        "avg_calls": 1,
+        "avg_time_s": 2.3235
+      },
+      "noisy": {
+        "trials": 4,
+        "correct": 2,
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 4,
+          "rate": 0.5,
+          "ci95_low": 0.15003898915214947,
+          "ci95_high": 0.8499610108478506,
+          "ci_method": "Wilson score"
+        },
+        "per_agent": {
+          "1": {
+            "trials": 2,
+            "correct": 2,
+            "accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "rate": 1.0,
+              "ci95_low": 0.34238022750665303,
+              "ci95_high": 1.0,
+              "ci_method": "Wilson score"
+            },
+            "avg_tokens": 287,
+            "answer_counts": {
+              "D": 1,
+              "C": 1
+            }
+          },
+          "2": {
+            "trials": 2,
+            "correct": 0,
+            "accuracy": {
+              "numerator": 0,
+              "denominator": 2,
+              "rate": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.6576197724933469,
+              "ci_method": "Wilson score"
+            },
+            "avg_tokens": 264.5,
+            "answer_counts": {
+              "B": 2
+            }
+          }
+        },
+        "avg_tokens": 275.75,
+        "avg_input_tokens": 232,
+        "avg_output_tokens": 43.75,
+        "avg_calls": 1,
+        "avg_time_s": 1.3195
+      }
+    }
+  },
+  "markdown_table": "| Condition (Protocol × Regime) | Joint Accuracy (%) | Good Flip Rate (%) | Bad Flip Rate (%) | Agreement Rate (%) | Avg. Tokens |\n|---|---|---|---|---|---|\n| Baseline: Oracle (Full Info) | 50.0 (1/2) | N/A | N/A | N/A | 314 |\n| Baseline: Solo (Partial Info) | 50.0 (2/4) | N/A | N/A | N/A | 271 |\n| P1: Debate × Complementary | 0.0 (0/2) | 0.0 (0/4) | 0.0 (0/4) | 0.0 (0/2) | 2974 |\n| P2: Confidence × Complementary | 100.0 (2/2) | 0.0 (0/4) | 0.0 (0/4) | 0.0 (0/2) | 644 |\n| P3: Evidence-First × Complementary | 100.0 (2/2) | 50.0 (2/4) | 0.0 (0/4) | 100.0 (2/2) | 1586 |\n| P1: Debate × Noisy | 0.0 (0/2) | 0.0 (0/4) | 0.0 (0/4) | 0.0 (0/2) | 2985 |\n| P2: Confidence × Noisy | 100.0 (2/2) | 0.0 (0/4) | 0.0 (0/4) | 0.0 (0/2) | 665 |\n| P3: Evidence-First × Noisy | 100.0 (2/2) | 50.0 (2/4) | 0.0 (0/4) | 100.0 (2/2) | 1786 |"
+}

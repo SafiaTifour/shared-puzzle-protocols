@@ -1,0 +1,18 @@
+comparison,x_condition,y_condition,metric,n_pairs,n_x_true,n_y_true,rate_x,rate_y,diff,ci95_low,ci95_high,discordant_x1_y0,discordant_x0_y1,mcnemar_exact_p,description
+joint_accuracy_p3_minus_p1_complementary,p3|complementary,p1|complementary,joint_correct,30,30,0,1.0,0.0,1.0,1.0,1.0,30,0,0.0,Complementary: P3 joint accuracy minus P1 joint accuracy (paired by puzzle)
+joint_accuracy_p3_minus_p2_complementary,p3|complementary,p2|complementary,joint_correct,30,30,30,1.0,1.0,0.0,0.0,0.0,0,0,1.0,Complementary: P3 joint accuracy minus P2 joint accuracy (paired by puzzle)
+joint_accuracy_p2_minus_p1_complementary,p2|complementary,p1|complementary,joint_correct,30,30,0,1.0,0.0,1.0,1.0,1.0,30,0,0.0,Complementary: P2 joint accuracy minus P1 joint accuracy (paired by puzzle)
+joint_accuracy_p3_minus_p1_noisy,p3|noisy,p1|noisy,joint_correct,30,18,0,0.6,0.0,0.6,0.4333,0.7667,18,0,0.0,Noisy: P3 joint accuracy minus P1 joint accuracy (paired by puzzle)
+joint_accuracy_p3_minus_p2_noisy,p3|noisy,p2|noisy,joint_correct,30,18,25,0.6,0.8333,-0.2333,-0.4333,-0.0333,2,9,0.0654,Noisy: P3 joint accuracy minus P2 joint accuracy (paired by puzzle)
+joint_accuracy_p2_minus_p1_noisy,p2|noisy,p1|noisy,joint_correct,30,25,0,0.8333,0.0,0.8333,0.7,0.9667,25,0,0.0,Noisy: P2 joint accuracy minus P1 joint accuracy (paired by puzzle)
+joint_accuracy_p1_complementary_minus_noisy,p1|complementary,p1|noisy,joint_correct,30,0,0,0.0,0.0,0.0,0.0,0.0,0,0,1.0,P1: Debate: complementary minus noisy joint accuracy (paired by puzzle)
+joint_accuracy_p2_complementary_minus_noisy,p2|complementary,p2|noisy,joint_correct,30,30,25,1.0,0.8333,0.1667,0.0333,0.3,5,0,0.0625,P2: Confidence: complementary minus noisy joint accuracy (paired by puzzle)
+joint_accuracy_p3_complementary_minus_noisy,p3|complementary,p3|noisy,joint_correct,30,30,18,1.0,0.6,0.4,0.2333,0.5667,12,0,0.0005,P3: Evidence-First: complementary minus noisy joint accuracy (paired by puzzle)
+team_any_bad_flip_p1_minus_p3_complementary,p1|complementary,p3|complementary,any_bad_flip,30,0,0,0.0,0.0,0.0,0.0,0.0,0,0,1.0,"Complementary: share of puzzles with at least one bad flip, P1 minus P3 (paired by puzzle)"
+team_any_good_flip_p3_minus_p1_complementary,p3|complementary,p1|complementary,any_good_flip,30,30,0,1.0,0.0,1.0,1.0,1.0,30,0,0.0,"Complementary: share of puzzles with at least one good flip, P3 minus P1 (paired by puzzle)"
+agent1_bad_flip_p1_minus_p3_complementary,p1|complementary,p3|complementary,agent_1_bad_flip,30,0,0,0.0,0.0,0.0,0.0,0.0,0,0,1.0,"Complementary: Agent 1 (clean-card holder) bad-flip rate, P1 minus P3 (paired by puzzle)"
+agent2_good_flip_p3_minus_p1_complementary,p3|complementary,p1|complementary,agent_2_good_flip,30,30,0,1.0,0.0,1.0,1.0,1.0,30,0,0.0,"Complementary: Agent 2 (decoy-card holder) good-flip rate, P3 minus P1 (paired by puzzle)"
+team_any_bad_flip_p1_minus_p3_noisy,p1|noisy,p3|noisy,any_bad_flip,30,0,9,0.0,0.3,-0.3,-0.4667,-0.1333,0,9,0.0039,"Noisy: share of puzzles with at least one bad flip, P1 minus P3 (paired by puzzle)"
+team_any_good_flip_p3_minus_p1_noisy,p3|noisy,p1|noisy,any_good_flip,30,18,0,0.6,0.0,0.6,0.4333,0.7667,18,0,0.0,"Noisy: share of puzzles with at least one good flip, P3 minus P1 (paired by puzzle)"
+agent1_bad_flip_p1_minus_p3_noisy,p1|noisy,p3|noisy,agent_1_bad_flip,30,0,9,0.0,0.3,-0.3,-0.4667,-0.1333,0,9,0.0039,"Noisy: Agent 1 (clean-card holder) bad-flip rate, P1 minus P3 (paired by puzzle)"
+agent2_good_flip_p3_minus_p1_noisy,p3|noisy,p1|noisy,agent_2_good_flip,30,18,0,0.6,0.0,0.6,0.4333,0.7667,18,0,0.0,"Noisy: Agent 2 (decoy-card holder) good-flip rate, P3 minus P1 (paired by puzzle)"

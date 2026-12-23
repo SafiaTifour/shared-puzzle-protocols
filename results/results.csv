@@ -1,0 +1,9 @@
+condition,joint_accuracy_pct,joint_accuracy_n,joint_accuracy_N,good_flip_rate_pct,good_flips,good_flip_denominator,bad_flip_rate_pct,bad_flips,bad_flip_denominator,agreement_rate_pct,agreement_n,agreement_N,avg_tokens,avg_input_tokens,avg_output_tokens,avg_calls,avg_time_s
+Baseline: Oracle (Full Info),96.7,29,30,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,312.6,259.2,53.4,1,1.55
+Baseline: Solo (Partial Info),50.0,30,60,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,270.2,224.5,45.7,1,1.38
+P1: Debate × Complementary,0.0,0,30,0.0,0,60,0.0,0,60,0.0,0,30,2969.6,2637.6,331.9,6,9.48
+P2: Confidence × Complementary,100.0,30,30,0.0,0,60,0.0,0,60,0.0,0,30,654.6,537.0,117.6,2,3.27
+P3: Evidence-First × Complementary,100.0,30,30,50.0,30,60,0.0,0,60,100.0,30,30,1604.4,1300.3,304.1,4,8.14
+P1: Debate × Noisy,0.0,0,30,0.0,0,60,0.0,0,60,0.0,0,30,3005,2686.8,318.2,6,9.09
+P2: Confidence × Noisy,83.3,25,30,0.0,0,60,0.0,0,60,0.0,0,30,677.7,559.3,118.4,2,3.26
+P3: Evidence-First × Noisy,60.0,18,30,30.0,18,60,15.0,9,60,90.0,27,30,1764.3,1420.9,343.4,4,9.15

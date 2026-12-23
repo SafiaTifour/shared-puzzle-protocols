@@ -1,0 +1,78 @@
+{
+  "run_id": "20261223T112333Z",
+  "mode": "smoke",
+  "started_at_utc": "2026-12-23T11:23:33.849503+00:00",
+  "finished_at_utc": "2026-12-23T11:24:07.502171+00:00",
+  "raw_log_file": "results/smoke/raw/run_20261223T112333Z.jsonl",
+  "dataset": {
+    "file": "data/puzzles.jsonl",
+    "n_puzzles": 2,
+    "builder": "scripts/build_puzzles.py",
+    "puzzle_ids": [
+      "sp01",
+      "sp02"
+    ]
+  },
+  "model_config": {
+    "model": "agent-model",
+    "endpoint_base_url": "https://khuok-41-106-129-225.free.pinggy.net/v1",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": {
+      "oracle": 400,
+      "solo": 350,
+      "p1_debate": 350,
+      "p2_confidence": 350,
+      "p3_facts": 450,
+      "p3_synthesis": 350
+    },
+    "thinking_disabled": true,
+    "thinking_disabled_via": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "structured_output": "response_format json_schema (strict) for every agent call",
+    "timeout_s": 300.0,
+    "retry_policy": {
+      "max_retries": 2,
+      "backoff_s": [
+        5.0,
+        15.0
+      ],
+      "retries_on": "any request error (timeout, connection, 4xx/5xx, empty completion)"
+    }
+  },
+  "prompt_files": [
+    "prompts/solo.txt",
+    "prompts/oracle.txt",
+    "prompts/p1_debate.txt",
+    "prompts/p2_confidence.txt",
+    "prompts/p3_facts.txt",
+    "prompts/p3_synthesis.txt"
+  ],
+  "protocols": [
+    "p1",
+    "p2",
+    "p3"
+  ],
+  "regimes": [
+    "complementary",
+    "noisy"
+  ],
+  "aggregator_p2": "higher confidence wins; exact ties go to Agent 1 and are counted",
+  "consensus_rule_p1_p3": "joint answer exists only when both agents' final answers agree; disagreement is recorded as no consensus and scored incorrect",
+  "pre_interaction_reference": "P1: Round 1 current_answer; P3: Solo baseline answer (same puzzle/regime/agent); P2: no revision possible (flips zero by construction)",
+  "evidence_assignment": "Agent 1 always holds the clean/causal card, Agent 2 always holds the decoy card; prompts never reveal this",
+  "max_workers": 4,
+  "n_tasks_planned": 24,
+  "resumed_from": null,
+  "resumed_completed_tasks_kept": 0,
+  "tasks_executed_this_run": 24,
+  "wall_time_s": 33.0,
+  "aborted_endpoint_unavailable": false,
+  "execution_status_counts": {
+    "completed": 24
+  }
+}
